@@ -1,6 +1,1186 @@
-/******* Change Box Model ***************/
+/* =========================
+   RESET + VARIABLES
+   ========================= */
 *,
-*:before,
-*:after {
+*::before,
+*::after {
   box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --teal: #0ea5b7;
+  --teal-dark: #0b7280;
+  --nav: #111827;
+  --text: #111827;
+  --muted: #374151;
+  --border: #d1d5db;
+}
+
+/* =========================
+   PAGE BACKGROUND
+   ========================= */
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 19px;
+  line-height: 1.45;
+  color: var(--text);
+  background: url("/images/site/checkerboard.jpg") repeat;
+}
+
+/* =========================
+   WHITE "PAGE" CONTAINER
+   ========================= */
+.wrapper {
+  max-width: 1400px;
+  width: calc(100% - 48px);
+  margin: 28px auto;
+  background: #ffffff;
+  border: 4px solid var(--teal);
+  border-radius: 8px;
+  padding: 26px 30px;
+}
+
+/* =========================
+   HEADER
+   ========================= */
+.site-header {
+  padding: 8px 6px 14px;
+}
+
+.header-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.site-name {
+  font-size: clamp(1.5rem, 5vw, 2.6rem);
+  font-weight: 800;
+  text-decoration: none;
+  color: var(--text);
+}
+
+.account-link {
+  font-size: clamp(0.9rem, 2vw, 1rem);
+  color: var(--muted);
+  text-decoration: none;
+}
+
+.account-link:hover,
+.account-link:focus-visible {
+  text-decoration: underline;
+}
+
+/* =========================
+   NAVIGATION
+   ========================= */
+.site-nav {
+  background: var(--nav);
+  border-radius: 3px;
+  margin: 0 0 18px;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.nav-list {
+  list-style: none;
+  display: flex;
+  margin: 0;
+  padding: 0;
+  min-width: min-content;
+}
+
+.nav-link {
+  display: block;
+  padding: 14px 22px;
+  color: #ffffff;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: clamp(0.9rem, 2vw, 1.1rem);
+  white-space: nowrap;
+}
+
+.nav-link:hover,
+.nav-link:focus-visible {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+/* =========================
+   MAIN CONTENT
+   ========================= */
+.content {
+  padding: 0 14px;
+}
+
+.page-title {
+  margin: 0 0 16px;
+  font-size: clamp(1.5rem, 5vw, 2.4rem);
+  font-weight: 800;
+}
+
+/* =========================
+   HERO (CAR + OVERLAY CARD)
+   ========================= */
+.hero {
+  position: relative;
+  margin-bottom: 34px;
+}
+
+.hero-image-wrap {
+  width: 100%;
+}
+
+.hero-image {
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+.hero-card {
+  position: absolute;
+  left: clamp(14px, 3vw, 46px);
+  top: clamp(50px, 15vw, 110px);
+  padding: clamp(10px, 2vw, 16px) clamp(12px, 2.5vw, 18px);
+  background: rgba(255, 255, 255, 0.9);
+  border-radius: 3px;
+  max-width: calc(100% - 28px);
+}
+
+.hero-title {
+  margin: 0 0 6px;
+  font-size: clamp(1rem, 3vw, 1.45rem);
+  font-weight: 800;
+  color: #0284c7;
+}
+
+.hero-list {
+  margin: 0 0 14px;
+  padding-left: 20px;
+  color: #0284c7;
+  font-weight: 700;
+  font-size: clamp(0.85rem, 2vw, 1.1rem);
+}
+
+.hero-button {
+  display: inline-block;
+  padding: clamp(8px, 2vw, 12px) clamp(12px, 3vw, 18px);
+  background: var(--teal);
+  border: 2px solid var(--teal-dark);
+  color: #062a2f;
+  font-weight: 800;
+  text-decoration: none;
+  font-size: clamp(0.85rem, 2vw, 1rem);
+  border-radius: 3px;
+}
+
+.hero-button:hover,
+.hero-button:focus-visible {
+  filter: brightness(0.95);
+}
+
+/* =========================
+   LOWER SECTION (UPGRADES + REVIEWS)
+   ========================= */
+.lower {
+  display: grid;
+  gap: 22px;
+}
+
+.section-title {
+  margin: 0 0 12px;
+  font-size: clamp(1.15rem, 3vw, 1.45rem);
+  font-weight: 800;
+}
+
+/* =========================
+   UPGRADES
+   ========================= */
+.upgrade-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 18px 22px;
+}
+
+.upgrade-item {
+  text-decoration: none;
+  color: #0b4a6b;
+  font-weight: 700;
+}
+
+.upgrade-box {
+  background: var(--teal);
+  border: 2px solid var(--teal-dark);
+  min-height: 96px;
+  height: clamp(96px, 15vw, 110px);
+  display: grid;
+  place-items: center;
+  margin-bottom: 8px;
+  border-radius: 3px;
+}
+
+.upgrade-box img {
+  max-width: clamp(50px, 10vw, 74px);
+  max-height: clamp(50px, 10vw, 74px);
+  width: 100%;
+  height: auto;
+  display: block;
+  object-fit: contain;
+}
+
+.upgrade-link {
+  text-decoration: underline;
+  font-size: clamp(0.9rem, 2vw, 1.1rem);
+  text-align: center;
+  display: block;
+}
+
+/* =========================
+   REVIEWS
+   ========================= */
+.review-list {
+  margin: 0;
+  padding-left: 20px;
+  font-size: clamp(0.9rem, 2vw, 1.1rem);
+}
+
+.review-list li {
+  margin-bottom: 8px;
+}
+
+/* =========================
+   FOOTER
+   ========================= */
+.site-footer {
+  margin-top: 22px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+  color: var(--muted);
+  font-size: clamp(0.85rem, 2vw, 1rem);
+}
+
+/* =========================
+   DESKTOP LAYOUT
+   ========================= */
+@media (min-width: 760px) {
+  .lower {
+    grid-template-columns: 1fr 1fr;
+    gap: 54px;
+    align-items: start;
+  }
+
+  .upgrade-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .hero-image {
+    margin-left: auto;
+    max-width: 1100px;
+  }
+}
+
+/* =========================
+   MOBILE / SMALL SCREENS
+   Optimized for mobile responsiveness
+   NO CHECKERBOARD BACKGROUND
+   ========================= */
+@media (max-width: 759px) {
+  body {
+    font-size: 16px;
+    background: #ffffff;
+    /* Remove checkerboard for mobile */
+  }
+
+  .wrapper {
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    border: 0;
+    border-radius: 0;
+    padding: 16px;
+  }
+
+  .site-header {
+    padding: 8px 0 10px;
+  }
+
+  .content {
+    padding: 0;
+  }
+
+  /* Navigation - scrollable on very small screens */
+  .nav-link {
+    padding: 12px 16px;
+    font-size: 0.95rem;
+  }
+
+  /* Hero adjustments */
+  .hero {
+    margin-bottom: 18px;
+  }
+
+  .hero-card {
+    left: 14px;
+    top: clamp(40px, 12vw, 78px);
+    padding: 10px 12px;
+    background: rgba(255, 255, 255, 0.92);
+  }
+
+  .hero-title {
+    font-size: 1.1rem;
+    margin-bottom: 4px;
+  }
+
+  .hero-list {
+    font-size: 0.9rem;
+    margin-bottom: 8px;
+  }
+
+  .hero-button {
+    padding: 9px 14px;
+    font-size: 0.9rem;
+  }
+
+  /* Order: Reviews first, then Upgrades */
+  .reviews {
+    order: 1;
+  }
+
+  .upgrades {
+    order: 2;
+  }
+
+  .section-title {
+    font-size: 1.2rem;
+    margin-top: 14px;
+    margin-bottom: 10px;
+  }
+
+  /* Upgrades - responsive grid */
+  .upgrade-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px 16px;
+  }
+
+  .upgrade-box {
+    height: 90px;
+    min-height: 90px;
+  }
+
+  .upgrade-box img {
+    max-width: 60px;
+    max-height: 60px;
+  }
+
+  .upgrade-link {
+    font-size: 0.9rem;
+  }
+
+  .review-list {
+    font-size: 0.95rem;
+    padding-left: 18px;
+  }
+
+  .review-list li {
+    margin-bottom: 6px;
+  }
+
+  .site-footer {
+    font-size: 0.9rem;
+    margin-top: 18px;
+  }
+}
+
+/* =========================
+   EXTRA SMALL SCREENS
+   ========================= */
+@media (max-width: 480px) {
+  .wrapper {
+    padding: 12px;
+  }
+
+  .site-name {
+    font-size: 1.6rem;
+  }
+
+  .account-link {
+    font-size: 0.85rem;
+  }
+
+  .page-title {
+    font-size: 1.4rem;
+  }
+
+  .nav-link {
+    padding: 10px 12px;
+    font-size: 0.85rem;
+  }
+
+  .hero-card {
+    left: 10px;
+    top: clamp(30px, 10vw, 60px);
+    padding: 8px 10px;
+  }
+
+  .hero-title {
+    font-size: 1rem;
+  }
+
+  .hero-list {
+    font-size: 0.8rem;
+  }
+
+  .hero-button {
+    padding: 8px 12px;
+    font-size: 0.85rem;
+  }
+
+  .upgrade-grid {
+    gap: 10px 12px;
+  }
+
+  .upgrade-box {
+    height: 80px;
+    min-height: 80px;
+  }
+
+  .upgrade-box img {
+    max-width: 50px;
+    max-height: 50px;
+  }
+
+  .upgrade-link {
+    font-size: 0.85rem;
+  }
+
+  .review-list {
+    font-size: 0.85rem;
+  }
+}
+
+/* =========================
+   VERY SMALL SCREENS
+   ========================= */
+@media (max-width: 360px) {
+  .wrapper {
+    padding: 10px;
+  }
+
+  .hero-card {
+    left: 8px;
+    top: clamp(25px, 8vw, 50px);
+    padding: 6px 8px;
+  }
+
+  .hero-title {
+    font-size: 0.9rem;
+  }
+
+  .hero-list {
+    font-size: 0.75rem;
+    padding-left: 16px;
+  }
+
+  .hero-button {
+    padding: 6px 10px;
+    font-size: 0.8rem;
+  }
+
+  .upgrade-box {
+    height: 70px;
+    min-height: 70px;
+  }
+
+  .upgrade-box img {
+    max-width: 45px;
+    max-height: 45px;
+  }
+}
+
+
+
+
+nav {
+  background: #0f172a;
+  padding: 10px 14px;
+  border-radius: 4px;
+  margin: 0 0 18px;
+}
+
+nav>ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  gap: 18px;
+  align-items: center;
+}
+
+nav>ul>li>a {
+  color: #ffffff;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 14px;
+  display: inline-block;
+  padding: 6px 10px;
+  border-radius: 3px;
+}
+
+nav>ul>li>a:hover,
+nav>ul>li>a:focus {
+  background: rgba(255, 255, 255, 0.12);
+  outline: none;
+}
+
+nav>ul>li>a.active {
+  background: rgba(255, 255, 255, 0.18);
+}
+
+
+
+
+.error-view {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 16px;
+}
+
+.error-card {
+  margin: 14px 0 18px;
+  padding: 14px 16px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 0, 0, 0.25);
+  background: rgba(255, 0, 0, 0.06);
+}
+
+.error-message {
+  margin: 0;
+  font-weight: 700;
+}
+
+.error-fun p {
+  margin: 6px 0;
+}
+
+/* ===== Vehicle Detail Page (W03) ===== */
+.vehicle-detail {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 18px;
+  align-items: start;
+  margin-top: 16px;
+}
+
+.vehicle-image {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 6px;
+}
+
+.vehicle-panel {
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  border-radius: 8px;
+  padding: 16px;
+  background: #fff;
+}
+
+.vehicle-badge {
+  margin: 0 0 10px;
+  color: #374151;
+  font-weight: 700;
+}
+
+.vehicle-price .label {
+  display: block;
+  font-size: 0.9rem;
+  color: #374151;
+}
+
+.vehicle-price .price {
+  font-size: 1.6rem;
+}
+
+.vehicle-specs {
+  margin: 14px 0;
+}
+
+.spec-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 0;
+  border-top: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+.spec-row dt {
+  font-weight: 800;
+}
+
+.spec-row dd {
+  margin: 0;
+  font-weight: 700;
+}
+
+.section-heading {
+  margin: 10px 0 6px;
+  font-size: 1.1rem;
+}
+
+.supporting {
+  margin-top: 12px;
+  color: #374151;
+}
+
+@media (min-width: 768px) {
+  .vehicle-detail {
+    grid-template-columns: 1fr 1fr;
+    gap: 28px;
+  }
+}
+
+#inventoryDisplay {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 1rem;
+}
+
+#inventoryDisplay th,
+#inventoryDisplay td {
+  border: 1px solid #ccc;
+  padding: 0.5rem;
+  text-align: left;
+}
+
+#inventoryDisplay thead th {
+  font-weight: 700;
+}
+
+
+/* =========================
+   STATISTICS PAGE STYLES
+   Enhancement: Vehicle Statistics Dashboard
+   ========================= */
+
+.statistics-container {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+.stats-summary {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 40px;
+}
+
+.stat-card {
+  background: white;
+  border: 2px solid var(--border);
+  border-radius: 8px;
+  padding: 30px 60px;
+  text-align: center;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.stat-card.total {
+  border-color: var(--teal);
+  background: linear-gradient(135deg, #ffffff 0%, #f0feff 100%);
+}
+
+.stat-number {
+  font-size: 3.5rem;
+  font-weight: 800;
+  color: var(--teal);
+  line-height: 1;
+  margin-bottom: 10px;
+}
+
+.stat-label {
+  font-size: 1.1rem;
+  color: var(--muted);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.stats-grid h2 {
+  margin-bottom: 20px;
+  font-size: 1.5rem;
+  color: var(--text);
+}
+
+.stats-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: white;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.stats-table thead {
+  background: var(--nav);
+}
+
+.stats-table th {
+  padding: 15px;
+  text-align: left;
+  color: white;
+  font-weight: 700;
+  font-size: 0.95rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.stats-table tbody tr {
+  border-bottom: 1px solid var(--border);
+  transition: background 0.2s;
+}
+
+.stats-table tbody tr:hover {
+  background: #f9fafb;
+}
+
+.stats-table td {
+  padding: 15px;
+}
+
+.classification-name {
+  font-weight: 600;
+  font-size: 1.05rem;
+}
+
+.classification-name a {
+  color: var(--text);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.classification-name a:hover {
+  color: var(--teal);
+}
+
+.count {
+  font-weight: 700;
+  font-size: 1.1rem;
+  color: var(--teal);
+  text-align: center;
+}
+
+.percentage {
+  min-width: 200px;
+}
+
+.percentage-bar-container {
+  position: relative;
+  background: #e5e7eb;
+  height: 30px;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.percentage-bar {
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: 100%;
+  background: linear-gradient(90deg, var(--teal) 0%, var(--teal-dark) 100%);
+  transition: width 0.3s ease;
+}
+
+.percentage-text {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  text-align: center;
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: var(--text);
+  z-index: 1;
+}
+
+.no-data {
+  text-align: center;
+  padding: 40px;
+  color: var(--muted);
+  font-size: 1.1rem;
+}
+
+/* Statistics page responsive design */
+@media (max-width: 768px) {
+  .statistics-container {
+    padding: 15px;
+  }
+
+  .stat-card {
+    padding: 20px 40px;
+  }
+
+  .stat-number {
+    font-size: 2.5rem;
+  }
+
+  .stats-table {
+    font-size: 0.9rem;
+  }
+
+  .stats-table th,
+  .stats-table td {
+    padding: 10px;
+  }
+
+  .percentage {
+    min-width: 150px;
+  }
+}
+
+@media (max-width: 480px) {
+  .stats-table thead {
+    display: none;
+  }
+
+  .stats-table tbody tr {
+    display: block;
+    margin-bottom: 15px;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+  }
+
+  .stats-table td {
+    display: block;
+    text-align: right;
+    padding: 10px;
+    border-bottom: 1px solid #f3f4f6;
+  }
+
+  .stats-table td:before {
+    content: attr(data-label);
+    float: left;
+    font-weight: 700;
+    color: var(--muted);
+  }
+
+  .classification-name:before {
+    content: "Classification: ";
+  }
+
+  .count:before {
+    content: "Count: ";
+  }
+
+  .percentage:before {
+    content: "Percentage: ";
+  }
+}
+.hero-list, .review-list {
+  line-height: 1.6;
+}
+
+.upgrade-link:hover {
+  color: var(--teal-dark);
+  transition: color 0.2s ease-in-out;
+}
+
+.upgrade-box {
+  box-shadow: 0 2px 6px rgba(0,0,0,0.12);
+}
+
+.percentage-bar {
+  border-radius: 4px 0 0 4px;
+}
+
+.stat-number {
+  color: #0284c7; /* a bit brighter than current teal */
+}
+
+@media (max-width: 480px) {
+  .upgrade-grid {
+    padding: 0 8px;
+  }
+}
+
+/* =========================
+   BODY / MAIN CONTENT LINKS
+   Homepage buttons + main content links
+   ========================= */
+.content a,
+.hero-button,
+.upgrade-link {
+  display: inline-block;
+  text-decoration: none;      /* remove underline */
+  padding: 10px 16px;         /* button padding */
+  background: var(--teal);    /* teal background */
+  color: #fff;                /* white text */
+  font-weight: 700;
+  border-radius: 10px;        /* rounded corners */
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.content a:hover,
+.hero-button:hover,
+.upgrade-link:hover,
+.content a:focus-visible,
+.hero-button:focus-visible,
+.upgrade-link:focus-visible {
+  background: var(--teal-dark); /* slightly darker on hover */
+  transform: translateY(-1px);  /* subtle lift */
+  outline: none;
+}
+
+/* =========================
+   CAR PAGE LINKS (inventory/detail pages)
+   Outlined teal buttons, no image interference
+   ========================= */
+.vehicle-detail a,
+#inventoryDisplay a {
+  display: inline-block;
+  text-decoration: none;
+  padding: 6px 12px;
+  color: var(--teal-dark);       /* teal text */
+  border: 2px solid var(--teal); /* teal border */
+  border-radius: 10px;           /* rounded corners */
+  font-weight: 600;
+  font-size: 0.9rem;
+  transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.vehicle-detail a:hover,
+#inventoryDisplay a:hover,
+.vehicle-detail a:focus-visible,
+#inventoryDisplay a:focus-visible {
+  background: var(--teal);       /* fill teal on hover */
+  color: #fff;                   /* white text on hover */
+  transform: translateY(-1px);
+  outline: none;
+}
+
+/* =========================
+   Favorites Page Styles
+========================= */
+
+.favorites-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+.favorites-container h1 {
+  margin-bottom: 20px;
+  font-size: 2rem;
+  color: var(--text);
+}
+
+/* Header */
+.favorites-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30px;
+  padding-bottom: 15px;
+  border-bottom: 2px solid var(--border);
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+.favorites-count {
+  margin: 0;
+  font-size: 1.1rem;
+  color: var(--muted);
+}
+
+/* Buttons */
+.btn-secondary {
+  display: inline-block;
+  padding: 10px 20px;
+  background: white;
+  border: 2px solid var(--teal);
+  color: var(--teal);
+  text-decoration: none;
+  border-radius: 4px;
+  font-weight: 700;
+  transition: all 0.3s;
+}
+
+.btn-secondary:hover {
+  background: var(--teal);
+  color: white;
+}
+
+.btn-primary {
+  display: inline-block;
+  padding: 12px 30px;
+  background: var(--teal);
+  color: white;
+  text-decoration: none;
+  border-radius: 4px;
+  font-weight: 700;
+  transition: all 0.3s;
+  border: 2px solid var(--teal-dark);
+}
+
+.btn-primary:hover {
+  filter: brightness(0.9);
+}
+
+.btn-view {
+  flex: 1;
+  display: inline-block;
+  padding: 10px;
+  background: var(--teal);
+  color: white;
+  text-decoration: none;
+  text-align: center;
+  border-radius: 4px;
+  font-weight: 600;
+  transition: all 0.3s;
+}
+
+.btn-view:hover {
+  filter: brightness(0.9);
+}
+
+.btn-remove {
+  padding: 10px 15px;
+  background: #ef4444;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: all 0.3s;
+}
+
+.btn-remove:hover {
+  background: #dc2626;
+}
+
+/* Empty State */
+.empty-favorites {
+  text-align: center;
+  padding: 60px 20px;
+  background: #f9fafb;
+  border-radius: 8px;
+  margin-top: 30px;
+}
+
+.empty-icon {
+  font-size: 4rem;
+  margin-bottom: 20px;
+  opacity: 0.5;
+}
+
+.empty-favorites h2 {
+  margin-bottom: 10px;
+  color: var(--text);
+}
+
+.empty-favorites p {
+  margin-bottom: 25px;
+  color: var(--muted);
+  font-size: 1.1rem;
+}
+
+/* Grid */
+.favorites-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 25px;
+  margin-top: 30px;
+}
+
+/* Card */
+.favorite-card {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+  transition: transform 0.2s, box-shadow 0.2s;
+  position: relative;
+}
+
+.favorite-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.favorite-card-image {
+  width: 100%;
+  height: 200px;
+  overflow: hidden;
+  background: #f3f4f6;
+}
+
+.favorite-card-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.favorite-card-content {
+  padding: 15px;
+}
+
+.favorite-card-title {
+  margin: 0 0 10px 0;
+  font-size: 1.3rem;
+  font-weight: 700;
+}
+
+.favorite-card-title a {
+  color: var(--text);
+  text-decoration: none;
+}
+
+.favorite-card-title a:hover {
+  color: var(--teal);
+}
+
+.favorite-card-details {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin-bottom: 15px;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.favorite-card-price {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--teal-dark);
+  margin-bottom: 15px;
+}
+
+.favorite-card-actions {
+  display: flex;
+  gap: 10px;
+}
+
+/* Notice */
+.notice {
+  padding: 15px;
+  background: #dbeafe;
+  border-left: 4px solid #3b82f6;
+  margin-bottom: 20px;
+  border-radius: 4px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .favorites-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .favorites-grid {
+    grid-template-columns: 1fr;
+  }
 }
